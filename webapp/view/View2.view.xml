@@ -1,0 +1,77 @@
+
+<mvc:View
+    controllerName="project1.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="page2"
+        title="Product Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <Table
+                id="productTableeeeeee"
+                items="{products>/products}">
+                <headerToolbar>
+                    <Toolbar id="productToolbar">
+                        <Title
+                            id="productTableTitle"
+                            text="Product List" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+
+                    <Column id="idddddddddddddddddddColumn">
+                        <Text id="idColumnText" text="Product ID" />
+                    </Column>
+
+                    <Column id="nameeeeeeeeeeeeeeeeeColumn">
+                        <Text id="nameColumnText" text="Product Name" />
+                    </Column>
+
+                    <Column id="descdriptionColumn">
+                        <Text id="descriptionColumnText" text="Description" />
+                    </Column>
+
+                    <Column id="prieceColumn">
+                        <Text id="priceColumnText" text="Price" />
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem id="prdjoductRow">
+                        <cells>
+
+                            <Text
+                                id="rowProductId"
+                                text="{products>ProductId}" />
+
+                            <Text
+                                id="rowProductName"
+                                text="{products>Name}" />
+
+                            <Text
+                                id="rowProductDescription"
+                                text="{products>Description}" />
+
+                            <Text
+                                id="rowProductPrice"
+                                text="{products>Price}" />
+
+                        </cells>
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

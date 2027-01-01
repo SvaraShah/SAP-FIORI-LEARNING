@@ -1,0 +1,289 @@
+
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns="sap.m">
+
+    <Page
+        id="page"
+        title="{products>/title}">
+
+        <content>
+
+            <l:Grid
+                id="dashboardGrid"
+                defaultSpan="L6 M6 S12"
+                width="100%"
+                hSpacing="1"
+                vSpacing="1"
+                class="sapUiSmallMargin">
+
+                <!-- 1. PIE CHART -->
+
+                <Panel
+                    id="pieChartPanel"
+                    headerText="Product Price Distribution - Pie Chart"
+                    height="22rem">
+
+                    <content>
+
+                        <viz:VizFrame
+                            id="pieChart"
+                            vizType="pie"
+                            width="100%"
+                            height="18rem"
+                            selectData=".onPieChartSelect">
+
+                            <viz:dataset>
+
+                                <viz.data:FlattenedDataset id ="pieChartDataset"
+                                    data="{products>/products}">
+
+                                    <viz.data:dimensions>
+
+                                        <viz.data:DimensionDefinition id="pieChartDimension"
+                                            name="Product"
+                                            value="{products>Name}" />
+
+                                    </viz.data:dimensions>
+
+                                    <viz.data:measures>
+
+                                        <viz.data:MeasureDefinition id="pieChartMeasure"
+                                            name="Price"
+                                            value="{products>Price}" />
+
+                                    </viz.data:measures>
+
+                                </viz.data:FlattenedDataset>
+
+                            </viz:dataset>
+
+                            <viz:feeds>
+
+                                <viz.feeds:FeedItem id ="pieChartFeedItem"
+                                    uid="size"
+                                    type="Measure"
+                                    values="Price" />
+
+                                <viz.feeds:FeedItem id ="pieChartFeedItem2"
+                                    uid="color"
+                                    type="Dimension"
+                                    values="Product" />
+
+                            </viz:feeds>
+
+                        </viz:VizFrame>
+
+                    </content>
+
+                </Panel>
+
+
+                <!-- 2. BAR CHART -->
+
+                <Panel
+                    id="barChartPanel"
+                    headerText="Product Price - Bar Chart"
+                    height="22rem">
+
+                    <content>
+
+                        <viz:VizFrame
+                            id="barChart"
+                            vizType="column"
+                            width="100%"
+                            height="18rem"
+                            selectData=".onBarChartSelect">
+
+                            <viz:dataset>
+
+                                <viz.data:FlattenedDataset id="barChartDataset"
+                                    data="{products>/products}">
+
+                                    <viz.data:dimensions>
+
+                                        <viz.data:DimensionDefinition id="barChartDimension"
+                                            name="Product"
+                                            value="{products>Name}" />
+
+                                    </viz.data:dimensions>
+
+                                    <viz.data:measures>
+
+                                        <viz.data:MeasureDefinition id="barChartMeasure"
+                                            name="Price"
+                                            value="{products>Price}" />
+
+                                    </viz.data:measures>
+
+                                </viz.data:FlattenedDataset>
+
+                            </viz:dataset>
+
+                            <viz:feeds>
+
+                                <viz.feeds:FeedItem id="barChartFeedItem"
+                                    uid="valueAxis"
+                                    type="Measure"
+                                    values="Price" />
+
+                                <viz.feeds:FeedItem id="barChartFeedItem2"
+                                    uid="categoryAxis"
+                                    type="Dimension"
+                                    values="Product" />
+
+                            </viz:feeds>
+
+                        </viz:VizFrame>
+
+                    </content>
+
+                </Panel>
+
+
+
+                <Panel
+                    id="productFormPanel"
+                    headerText="Product Information">
+
+                    <content>
+
+                        <VBox
+                            id="productFormContainer"
+                            class="sapUiMediumMargin"
+                            width="auto"
+                            gap="0.5rem">
+
+                            <Label
+                                id="productIdLabel"
+                                text="Product ID" />
+
+                            <Input
+                                id="productIdInput"
+                                placeholder="Enter Product ID"
+                                value="{products>/newProduct/ProductId}" />
+
+
+                            <Label
+                                id="productNameLabel"
+                                text="Product Name" />
+
+                            <Input
+                                id="productNameInput"
+                                placeholder="Enter Product Name"
+                                value="{products>/newProduct/Name}" />
+
+
+                            <Label
+                                id="productDescriptionLabel"
+                                text="Description" />
+
+                            <Input
+                                id="productDescriptionInput"
+                                placeholder="Enter Description"
+                                value="{products>/newProduct/Description}" />
+
+
+                            <Label
+                                id="productPriceLabel"
+                                text="Price" />
+
+                            <Input
+                                id="productPriceInput"
+                                placeholder="Enter Price"
+                                type="Number"
+                                value="{products>/newProduct/Price}" />
+
+
+                            <Button
+                                id="submitProductButton"
+                                text="Add Product"
+                                icon="sap-icon://add"
+                                type="Emphasized"
+                                press=".onSubmitProduct"
+                                class="sapUiSmallMarginTop" />
+
+                        </VBox>
+
+                    </content>
+
+                </Panel>
+
+
+
+                <Panel
+                    id="productTablePanel"
+                    headerText="Product List">
+
+                    <content>
+
+                        <Table
+                            id="productTable"
+                            items="{products>/products}"
+                            growing="true"
+                            growingScrollToLoad="true">
+
+                            <columns>
+
+                                <Column id="idColumn">
+                                    <Text id="idColumnTexttt" text="Product ID" />
+                                </Column>
+
+                                <Column id="nameColumn">
+                                    <Text id = "nameColumnTextttt" text="Product Name" />
+                                </Column>
+
+                                <Column id="descriptionColumn">
+                                    <Text id="descriptionColumnTexttt" text="Description" />
+                                </Column>
+
+                                <Column id="priceColumn">
+                                    <Text id="priceColumnTexttt"   text="Price" />
+                                </Column>
+
+                            </columns>
+
+                            <items>
+
+                                <ColumnListItem id="productRow">
+
+                                    <cells>
+
+                                        <Text
+                                            id="idCell"
+                                            text="{products>ProductId}" />
+
+                                        <Text
+                                            id="nameCell"
+                                            text="{products>Name}" />
+
+                                        <Text id="descriptionCell"
+                                            text="{products>Description}" />
+
+                                        <Text id="priceCell"
+                                            text="{products>Price}" />
+
+                                    </cells>
+
+                                </ColumnListItem>
+
+                            </items>
+
+                        </Table>
+
+                    </content>
+
+                </Panel>
+
+            </l:Grid>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

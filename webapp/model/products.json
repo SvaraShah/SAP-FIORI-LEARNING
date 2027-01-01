@@ -1,0 +1,36 @@
+
+{
+    "title": "Product Management!!!",
+    "products": [
+        {
+            "ProductId": "PR-1001",
+            "Name": "Laptop",
+            "Description": "14-inch business laptop",
+            "Price": 899.99
+        },
+        {
+            "ProductId": "PR-1002",
+            "Name": "Wireless Mouse",
+            "Description": "Bluetooth ergonomic mouse",
+            "Price": 29.99
+        },
+        {
+            "ProductId": "PR-1003",
+            "Name": "Keyboard",
+            "Description": "Compact wireless keyboard",
+            "Price": 59.5
+        },
+        {
+            "ProductId": "PR-1004",
+            "Name": "Monitor",
+            "Description": "27-inch 4K display",
+            "Price": 349.0
+        },
+        {
+            "ProductId": "PR-1005",
+            "Name": "Headphones",
+            "Description": "Noise-cancelling over-ear headphones",
+            "Price": 149.99
+        }
+    ]
+}
